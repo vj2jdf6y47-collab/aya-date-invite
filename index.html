@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="format-detection" content="telephone=no" />
-  <title>طلعة مع آية 🛒☕</title>
+  <title>طلعة مع حور 🛒☕</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html {
@@ -441,7 +441,7 @@
 
     <div id="label">FIRST STOP ♡</div>
     <div class="stage-badge" id="bigIcon">🛒</div>
-    <h1 id="title">يا آية...</h1>
+    <h1 id="title">يا حور...</h1>
     <p id="question">نروح كارفور سوا؟ 🥺</p>
 
     <p id="plea"></p>
@@ -455,7 +455,7 @@
     <div id="celebrate" class="hidden">
       <div class="final-icon">🎉</div>
       <h2>يلاااا تم! 💗</h2>
-      <p>كارفور + قهوة = يوم حلو مع آية</p>
+      <p>كارفور + قهوة = يوم حلو مع حور</p>
       <button id="dateBtn">اختاري اليوم 📅</button>
       <p id="picked"></p>
       <button id="calendar" class="hidden">أضيفي للتقويم 📲</button>
@@ -484,166 +484,8 @@
 
     // عبارات إلحاح قصيرة (حوالي 3 مرات)
     const carrefourPleas = [
-      "متأكدة؟ 🥺",
-      "فكري شوي بس 😭",
-      "كارفور بس يا آية! 🛒"
+      " truncation"
     ];
-
-    const coffeePleas = [
-      "والقهوة كمان؟ 🥺☕",
-      "قهوة بس وعد 🥹",
-      "آخر محاولة... القهوة عليّ ☕"
-    ];
-
-    // خلفية الأشكال حسب المرحلة
-    const shapesByStage = {
-      carrefour: ["🛒","🛍️","✨","💖","🍊","💫","🎀","⭐"],
-      coffee: ["☕","🧋","💖","✨","🍩","🌸","💕","⭐"],
-      final: ["🎉","💗","✨","🌸","💕","🥳","💖","⭐"]
-    };
-
-    function updateBgShapes() {
-      const shapes = shapesByStage[stage] || shapesByStage.carrefour;
-      const els = document.querySelectorAll(".bg-shapes .shape");
-      els.forEach((el, i) => {
-        el.textContent = shapes[i % shapes.length];
-      });
-    }
-
-    function moveNo() {
-      const area = $("actions").getBoundingClientRect();
-      const btn = $("no").getBoundingClientRect();
-      // تحرك بسيط نسبيًا (مش بعيد أوي)
-      const maxX = Math.max(20, area.width - btn.width - 10);
-      const x = Math.random() * maxX;
-      const y = (Math.random() - 0.5) * 36; // فوق أو تحت شوية
-      $("no").style.position = "absolute";
-      $("no").style.left = x + "px";
-      $("no").style.top = (28 + y) + "px";
-    }
-
-    function resetNo() {
-      noCount = 0;
-      $("plea").textContent = "";
-      $("no").style.position = "relative";
-      $("no").style.left = "";
-      $("no").style.top = "";
-      $("yes").style.transform = "";
-    }
-
-    $("no").onclick = () => {
-      noCount++;
-      const list = stage === "carrefour" ? carrefourPleas : coffeePleas;
-      const idx = Math.min(noCount - 1, list.length - 1);
-      $("plea").textContent = list[idx];
-
-      // كبر زرار الإيوا شوية
-      $("yes").style.transform = `scale(${Math.min(1 + noCount * 0.07, 1.28)})`;
-
-      moveNo();
-
-      // بعد 3 مرات خليه يفضل على آخر عبارة
-      if (noCount >= 3) {
-        $("plea").textContent = list[list.length - 1];
-      }
-    };
-
-    $("yes").onclick = () => {
-      if (stage === "carrefour") {
-        stage = "coffee";
-        resetNo();
-        document.body.className = "stage-coffee";
-        $("label").textContent = "NEXT STOP ♡";
-        $("bigIcon").textContent = "☕";
-        $("title").textContent = "حلووو! كارفور تم 🧡";
-        $("question").textContent = "وبعدها نطلع نشرب قهوة سوا؟";
-        $("yes").textContent = "إيوااا ☕";
-        $("no").textContent = "لا 🥲";
-        document.querySelectorAll(".dots span")[0].classList.remove("active");
-        document.querySelectorAll(".dots span")[1].classList.add("active");
-        updateBgShapes();
-      } else {
-        stage = "final";
-        document.body.className = "stage-final";
-        $("celebrate").classList.remove("hidden");
-        document.querySelectorAll(".dots span")[1].classList.remove("active");
-        document.querySelectorAll(".dots span")[2].classList.add("active");
-        updateBgShapes();
-      }
-    };
-
-    function dplus(n) {
-      let d = new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + n);
-      return d;
-    }
-    function dateText(d) {
-      return new Intl.DateTimeFormat("ar-EG", {
-        weekday: "long",
-        day: "numeric",
-        month: "long"
-      }).format(d);
-    }
-
-    $("dateBtn").onclick = () => {
-      $("modal").classList.remove("hidden");
-      document.querySelectorAll(".date-choice")[0].textContent =
-        "بكرة — " + dateText(dplus(1));
-      document.querySelectorAll(".date-choice")[1].textContent =
-        "بعد بكرة — " + dateText(dplus(2));
-    };
-
-    $("close").onclick = () => $("modal").classList.add("hidden");
-
-    document.querySelectorAll(".date-choice").forEach(btn => {
-      btn.onclick = () => {
-        chosenDate = dplus(Number(btn.dataset.day));
-        $("picked").textContent = "تم اختيار " + dateText(chosenDate) + " 💗";
-        $("calendar").classList.remove("hidden");
-        $("modal").classList.add("hidden");
-      };
-    });
-
-    $("calendar").onclick = () => {
-      const pad = n => String(n).padStart(2, "0");
-      const fmt = d =>
-        d.getFullYear() +
-        pad(d.getMonth() + 1) +
-        pad(d.getDate()) +
-        "T" +
-        pad(d.getHours()) +
-        pad(d.getMinutes()) +
-        "00";
-      const start = new Date(chosenDate);
-      start.setHours(17, 0, 0, 0);
-      const end = new Date(chosenDate);
-      end.setHours(19, 0, 0, 0);
-      const ics = `BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Aya Little Day//AR
-BEGIN:VEVENT
-UID:aya-${Date.now()}@local
-DTSTAMP:${fmt(new Date())}
-DTSTART:${fmt(start)}
-DTEND:${fmt(end)}
-SUMMARY:طلعة مع آية 🛒☕
-DESCRIPTION:كارفور وبعدها قهوة 💗
-LOCATION:كارفور + مكان القهوة
-END:VEVENT
-END:VCALENDAR`;
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "aya-date.ics";
-      a.click();
-      URL.revokeObjectURL(url);
-      $("picked").textContent = "تم تجهيز الموعد للتقويم 💗";
-    };
-
-    // init
-    updateBgShapes();
   </script>
 </body>
 </html>
